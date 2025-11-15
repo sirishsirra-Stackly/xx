@@ -1,72 +1,87 @@
-/* ===== VIDEO SECTION ===== */
-.video-section {
-  text-align: center;
-  padding: 80px 20px;
-  background: #fff;
-  color: #222;
+/* MAIN FOOTER BOX */
+.footer {
+  background: #041C37;
+  color: white;
+  padding: 70px 8%;
+  font-family: Arial, sans-serif;
 }
 
-.video-section h2 {
-  font-size: 2.8em;
-  margin-bottom: 40px;
-  font-weight: 700;
-}
-
-.video-wrapper {
-  position: relative;
-  width: 80%;
-  max-width: 900px;
-  margin: 0 auto;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-}
-
-.video-wrapper video {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 15px;
-}
-
-/* ===== Overlay Text ===== */
-.overlay-text {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+/* ⭐ 4 COLUMNS HORIZONTAL */
+.footer-container {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.3);
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+  align-items: flex-start;
 }
 
-.overlay-text h3 {
-  font-size: 2em;
-  margin-bottom: 10px;
+/* LOGO */
+.footer-logo {
+  width: 160px;
+  margin-bottom: 20px;
 }
 
-.overlay-text p {
-  font-size: 1.1em;
-  width: 80%;
+/* TEXT */
+.footer-text {
   line-height: 1.5;
+  opacity: 0.8;
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 768px) {
-  .video-section h2 {
-    font-size: 2em;
+/* COLUMN HEADINGS */
+.footer-col h3 {
+  margin-bottom: 18px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* LIST STYLE */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin: 10px 0;
+  opacity: 0.9;
+  font-size: 17px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: white;
+}
+
+/* BUTTON */
+.view-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 28px;
+  background: #3CF2A8;
+  color: #000;
+  font-weight: bold;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+/* ⭐ RESPONSIVE TABLET */
+@media(max-width: 900px) {
+  .footer-container {
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+}
+
+/* ⭐ RESPONSIVE MOBILE */
+@media(max-width: 600px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 35px;
   }
 
-  .overlay-text h3 {
-    font-size: 1.4em;
-  }
-
-  .overlay-text p {
-    font-size: 1em;
+  .footer-col {
+    width: 100%;
   }
 }
