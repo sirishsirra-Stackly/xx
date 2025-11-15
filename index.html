@@ -1,16 +1,395 @@
-<footer class="footer">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRTechSoft – IT Services & Staffing</title>
+
+  <style>
+    /* ========== GLOBAL ========== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: #222;
+      background: #f9f9f9;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    section {
+      padding: 80px 20px;
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      background: #0c1e3b;
+      color: #fff;
+      padding: 20px 40px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #00b4d8;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      background: linear-gradient(120deg, #001f54, #003566);
+      color: white;
+      text-align: center;
+      padding-top: 140px;
+      padding-bottom: 120px;
+      animation: fadeIn 2s ease;
+    }
+
+    .hero h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      animation: slideDown 1s ease-out;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .hero button {
+      background: #00b4d8;
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.4s;
+    }
+
+    .hero button:hover {
+      background: #0096c7;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ========== ABOUT SECTION ========== */
+    .about {
+      background: #fff;
+      text-align: center;
+    }
+
+    .about h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #0c1e3b;
+    }
+
+    .about p {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    /* ========== SERVICES SECTION ========== */
+    .services {
+      background: #f0f4f8;
+      text-align: center;
+    }
+
+    .services h2 {
+      color: #0c1e3b;
+      font-size: 2.5em;
+      margin-bottom: 50px;
+    }
+
+    .service-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .service-card {
+      background: #fff;
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 30px 20px;
+      transition: transform 0.4s, box-shadow 0.4s;
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .service-card img {
+      height: 80px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      color: #003566;
+      margin-bottom: 15px;
+    }
+
+    /* ========== CLIENTS SECTION (LOGO SLIDER) ========== */
+    .clients {
+      background: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .clients h2 {
+      font-size: 2.5em;
+      color: #0c1e3b;
+      margin-bottom: 50px;
+    }
+
+    .clients-track {
+      display: flex;
+      width: calc(250px * 16);
+      animation: scroll 30s linear infinite;
+    }
+
+    .clients img {
+      height: 80px;
+      margin: 0 40px;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .clients img:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ========== CONTACT / CTA ========== */
+    .contact {
+      background: linear-gradient(120deg, #003566, #001f54);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .contact h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    .contact p {
+      font-size: 1.2em;
+      margin-bottom: 40px;
+    }
+
+    .contact a {
+      background: #00b4d8;
+      padding: 15px 35px;
+      border-radius: 30px;
+      color: white;
+      font-weight: 600;
+      transition: background 0.4s;
+    }
+
+    .contact a:hover {
+      background: #0096c7;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #0c1e3b;
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+    }
+
+    footer p {
+      font-size: 0.9em;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .service-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .service-card {
+        width: 90%;
+      }
+
+      .hero h1 {
+        font-size: 2em;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">SRTechSoft</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Empowering Your IT & Staffing Needs</h1>
+    <p>Delivering technology, talent, and transformation through expertise and innovation.</p>
+    <button>Get Started</button>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>SRTechSoft is a global IT services and staffing company that helps businesses transform through cutting-edge solutions, skilled talent, and trusted partnerships. Our team combines innovation with expertise to deliver excellence in every project.</p>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="services">
+    <h2>Our Services</h2>
+    <div class="service-container">
+      <div class="service-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png" alt="IT Consulting" />
+        <h3>IT Consulting</h3>
+        <p>Providing expert insights to optimize your business technology infrastructure and strategies.</p>
+      </div>
+      <div class="service-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Recruitment & Staffing" />
+        <h3>Recruitment & Staffing</h3>
+        <p>Connecting top talent with the right opportunities for long-term business growth and success.</p>
+      </div>
+      <div class="service-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4149/4149684.png" alt="Software Development" />
+        <h3>Software Development</h3>
+        <p>Designing and building custom software solutions that align with your business goals.</p>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+  <!-- 🎥 VIDEO SECTION -->
+  <section id="video" class="video-section reveal">
+    <h2>Watch Our Company Overview</h2>
+    <div class="video-wrapper">
+      <video autoplay muted loop controls>
+        <source src="videoscompany.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="overlay-text">
+        <h3>Innovation. Talent. Excellence.</h3>
+        <p>Discover how SRTechSoft transforms ideas into digital success stories for global clients.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CLIENTS SECTION -->
+  <section id="clients" class="clients">
+    <h2>Our Clients</h2>
+    <div class="clients-slider">
+      <div class="clients-track">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/lorourke-qqzfsh899ykmtbw66sguy8lccnn16nux6yc6ofnmdc.png" alt="LOROURKE">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/Picture-1-qqzfseeqpggrui09n98z8rayki0xjkjq6kdq8lrsw0.png" alt="Picture 1">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/negri-qqzftad95toit8pugn2alj8mrlneta2lmyk8k0gf0g.png" alt="Negri">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/ugl-qqzftitsvc03pqdk38pxpz3s42hpqk06o4flvi3vgg.png" alt="UGL">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/bmd-qqzfsy5coz7smb7lfzs574bn1lbn17q39a2xbeyj9c.png" alt="BMD">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/799px-John_Holland_Logo-qqzfo80kbyqw8w2q1g8o5t97ium7bzyo9w01gbysjk.png" alt="John Holland">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/download-3-qqzfo8yeiss6ki1cvynaqb0o48hkjp2em0nixlxedc.png" alt="Download 3">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/Acciona_logo.svg-qqzfoau2wgur7pymkzgjvajlb08az39va9yhw5um0w.png" alt="Acciona">
+
+        <!-- Repeat for infinite loop -->
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/lorourke-qqzfsh899ykmtbw66sguy8lccnn16nux6yc6ofnmdc.png" alt="LOROURKE">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/Picture-1-qqzfseeqpggrui09n98z8rayki0xjkjq6kdq8lrsw0.png" alt="Picture 1">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/negri-qqzftad95toit8pugn2alj8mrlneta2lmyk8k0gf0g.png" alt="Negri">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/ugl-qqzftitsvc03pqdk38pxpz3s42hpqk06o4flvi3vgg.png" alt="UGL">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/bmd-qqzfsy5coz7smb7lfzs574bn1lbn17q39a2xbeyj9c.png" alt="BMD">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/799px-John_Holland_Logo-qqzfo80kbyqw8w2q1g8o5t97ium7bzyo9w01gbysjk.png" alt="John Holland">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/download-3-qqzfo8yeiss6ki1cvynaqb0o48hkjp2em0nixlxedc.png" alt="Download 3">
+        <img src="https://arconcivil.com.au/wp-content/uploads/elementor/thumbs/Acciona_logo.svg-qqzfoau2wgur7pymkzgjvajlb08az39va9yhw5um0w.png" alt="Acciona">
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact">
+    <h2>Ready to Collaborate?</h2>
+    <p>Partner with SRTechSoft for IT excellence and exceptional staffing solutions.</p>
+    <a href="mailto:info@srtechsoft.com">Contact Us</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 SRTechSoft LLC — All Rights Reserved</p>
+  <footer class="footer">
   <div class="footer-container">
 
-    <!-- COLUMN 1 -->
+    <!-- Row 1 -->
     <div class="footer-col">
-      <img src="logo.png" class="footer-logo" alt="arconcivil">
+      <img src="logo.png" class="footer-logo" alt="Companylogo">
       <p class="footer-text">
-        Building a better and brighter future for generations to come.
-        Welcome to a new era in construction.
+        Building a better and brighter future for generations to come.  
+        Welcome to a new era in staffing.
       </p>
     </div>
 
-    <!-- COLUMN 2 -->
+    <!-- Row 2 -->
     <div class="footer-col">
       <h3>Quick links</h3>
       <ul>
@@ -23,24 +402,33 @@
       </ul>
     </div>
 
-    <!-- COLUMN 3 -->
+    <!-- Row 3 -->
     <div class="footer-col">
       <h3>Projects</h3>
       <ul>
-        <li>Burwood Highway and McMahons Road Upgrade</li>
-        <li>Gippsland Line Upgrade</li>
-        <li>Hall Road Upgrade</li>
-        <li>Healesville Koo Wee Rup Road (Northern Package)</li>
+        <li>Software Services</li>
+        <li>Information and Data Analytics</li>
+        <li>Data Science</li>
+        <li>Artifitial Intelligence</li>
       </ul>
       <a href="#" class="view-btn">View all projects</a>
     </div>
 
-    <!-- COLUMN 4 -->
+    <!-- Row 4 -->
     <div class="footer-col">
       <h3>Get in touch</h3>
-      <p>📍 PO Box 137, 109 Puckle St,<br>Moonee Ponds VIC 3039</p>
-      <p>✉ accounts@arconcivil.com.au</p>
-      <p>📞 +61 401 531 088</p>
+
+      <p>📍 PO Box 137, 109 Puckle St,<br>
+         Moonee Ponds VIC 3039
+      </p>
+
+      <p>✉ Hr@srtechsoft.org</p>
+
+      <p>📞 +1 (469) 328 3928 </p>
     </div>
+
   </div>
+
 </footer>
+</body>
+</html>
